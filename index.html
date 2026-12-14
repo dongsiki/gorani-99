@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고라니-99 // 이상한 한국 동네 3D 오픈월드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <pre id="matrix-overlay"></pre>
+  <div id="floating-popups"></div>
+  <div id="crosshair"></div>
+
+  <!-- Live HUD -->
+  <div id="hud">
+    <div class="hud-score-card">
+      <div class="score-kicker">SUBJECT: GORANI-99 // CHAOS OS</div>
+      <div class="score-row">
+        <div id="score-value">0</div>
+        <div id="combo-badge">x1</div>
+      </div>
+      <div class="mini-stats">
+        <span>기억 조각 <strong id="lore-count">0/5</strong></span>
+        <span>업적 <strong id="ach-count">0/8</strong></span>
+        <span>제단 <strong id="sac-count">0/3</strong></span>
+      </div>
+    </div>
+
+    <div class="hud-top-center">
+      <div class="news-ticker">
+        <span class="news-pill">속보</span>
+        <span id="news-text">강남 한복판 정체불명 고라니-99 출현... 물리법칙 붕괴 중</span>
+      </div>
+      <div id="anomaly-banner">
+        <div id="anomaly-title"></div>
+        <div id="anomaly-sub"></div>
+      </div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="tool-row">
+        <button class="hud-btn danger" id="btn-chaos" title="X키와 동일">X 이상현상 발동</button>
+        <button class="hud-btn" id="btn-mutate" title="M키와 동일">M 돌연변이</button>
+        <button class="hud-btn" id="btn-lore" title="Tab키와 동일">기억·업적</button>
+        <button class="hud-btn" id="btn-mute">소리: ON</button>
+      </div>
+      <div class="controls-card">
+        <div><kbd>WASD</kbd> 이동 · <kbd>Shift</kbd> 질주 · <kbd>Space</kbd> 점프/비행</div>
+        <div><kbd>1~4</kbd> 실시간 K-동물 변신 · <kbd>M</kbd> 거대화/제트팩</div>
+        <div><kbd>좌클릭</kbd> 주공격 · <kbd>우클릭/E</kbd> 혀·촉수·소환</div>
+        <div><kbd>Q</kbd> 필살기 · <kbd>R</kbd> 래그돌 · <kbd>F</kbd> 슬로우모션</div>
+        <div><kbd>마우스</kbd> 화면 회전 (클릭 잠금 / 드래그 / 방향키)</div>
+      </div>
+    </div>
+
+    <div id="toast-stack"></div>
+
+    <!-- Bottom-Center Real-Time K-Animal Switcher -->
+    <div class="animal-dock">
+      <div class="ability-bar" id="ability-bar"></div>
+      <div class="dock-slots">
+        <button class="animal-slot active" data-animal="gorani" style="--slot-accent:#f59e0b">
+          <div class="slot-key">[1] MAIN</div>
+          <div class="slot-name">고라니</div>
+          <div class="slot-sub">초음파 + 탄성 혀</div>
+        </button>
+        <button class="animal-slot" data-animal="pigeon" style="--slot-accent:#38bdf8">
+          <div class="slot-key">[2] MORPH</div>
+          <div class="slot-name">닭둘기</div>
+          <div class="slot-sub">비행 + 고압 응가</div>
+        </button>
+        <button class="animal-slot" data-animal="octopus" style="--slot-accent:#fb7185">
+          <div class="slot-key">[3] MORPH</div>
+          <div class="slot-name">산낙지</div>
+          <div class="slot-sub">5중 촉수 + 벽타기</div>
+        </button>
+        <button class="animal-slot" data-animal="boar" style="--slot-accent:#ef4444">
+          <div class="slot-key">[4] MORPH</div>
+          <div class="slot-name">도심 멧돼지</div>
+          <div class="slot-sub">무브레이크 관통</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Splash Modal -->
+  <div class="overlay-modal" id="start-modal">
+    <div class="modal-card">
+      <div class="modal-tag">K-WEIRD 3D OPEN WORLD // ZERO-INSTALL WEBGL2</div>
+      <h1>고라니-99: <span>이상한 동네</span></h1>
+      <p class="modal-desc">
+        겉보기엔 평화로운 한국 동네지만 물리엔진과 현실이 고장 났습니다.<br>
+        <strong>K-고라니</strong>를 기본으로 <strong>닭둘기 · 산낙지 · 도심 멧돼지</strong>를 실시간 변신하며 동네를 뒤집어 놓으세요.
+        길막 닭둘기 떼, 갑툭튀 멧돼지, 냥냥펀치 길냥이, 땅 파는 백구도 동네 곳곳에 돌아다닙니다.
+      </p>
+      <div class="feature-grid">
+        <div class="feat-box">
+          <strong>절대 누르지 마시오 빨간 버튼</strong>
+          앞에 있는 버튼을 박으면 무중력·감자튀김 메테오·UFO 납치·도마뱀 신·ASCII 붕괴 등 8종 이상현상 폭발!
+        </div>
+        <div class="feat-box">
+          <strong>연쇄 반응 &amp; 비밀 기믹</strong>
+          주유소 LPG 연쇄 폭발로 지붕 사출, 자아를 가진 자판기, 심영 분식 떡볶이 가마솥, 공사장 크레인 위 비밀 하늘섬!
+        </div>
+        <div class="feat-box">
+          <strong>남쪽 붉은 제단 의식 (3제물)</strong>
+          시민·동물·가스통 뭐든 3개를 제단에 넣으면 붉은 일식이 열리며 '각성 킹-고라니' 해금!
+        </div>
+        <div class="feat-box">
+          <strong>숨겨진 글리치 기억 조각 5개</strong>
+          병맛 뒤에 숨겨진 이 동네의 진짜 정체를 찾아보세요. (Tab으로 수집 현황 확인)
+        </div>
+      </div>
+      <button class="start-btn" id="btn-start">동네 부수러 들어가기 (CLICK / ENTER)</button>
+    </div>
+  </div>
+
+  <!-- Lore & Achievements Modal -->
+  <div class="overlay-modal hidden" id="lore-modal">
+    <div class="modal-card">
+      <div class="modal-tag">SIMULATION ARCHIVE // TAB TO CLOSE</div>
+      <h1>기억 조각 &amp; <span>업적</span></h1>
+      <div class="lore-list" id="lore-list"></div>
+      <h2 style="margin-top:18px;font-size:17px;color:#fef08a;">달성 업적</h2>
+      <div class="lore-list" id="ach-list"></div>
+      <button class="start-btn" id="btn-close-lore" style="margin-top:16px;">계속 부수기</button>
+    </div>
+  </div>
+
+  <script src="game.bundle.js"></script>
+</body>
+</html>
